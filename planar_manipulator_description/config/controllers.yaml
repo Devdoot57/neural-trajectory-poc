@@ -1,0 +1,10 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    # Register your custom AI controller
+    neural_upscaler:
+      type: neural_trajectory_bridge/NeuralUpscalerController

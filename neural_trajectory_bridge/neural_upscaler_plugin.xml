@@ -1,0 +1,9 @@
+<library path="neural_trajectory_bridge">
+  <class name="neural_trajectory_bridge/NeuralUpscalerController"
+         type="neural_trajectory_bridge::NeuralUpscalerController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      A lock-free controller that uses an ONNX neural network to upscale sparse waypoints into dense splines.
+    </description>
+  </class>
+</library>

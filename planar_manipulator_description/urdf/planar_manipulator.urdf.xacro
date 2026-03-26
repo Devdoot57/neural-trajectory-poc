@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="planar_manipulator">
+
+  <material name="aluminum_gray"><color rgba="0.7 0.7 0.7 1.0"/></material>
+  <material name="anodized_blue"><color rgba="0.1 0.3 0.6 1.0"/></material>
+  <material name="matte_black"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  <material name="danger_red"><color rgba="0.9 0.2 0.2 0.5"/></material>
+
+  <link name="base_link">
+    <visual>
+      <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+      <material name="matte_black"/>
+    </visual>
+  </link>
+
+  <link name="obstacle_link">
+    <visual>
+      <geometry><cylinder radius="0.2" length="0.25"/></geometry>
+      <material name="danger_red"/>
+    </visual>
+  </link>
+
+  <joint name="obstacle_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="obstacle_link"/>
+    <origin xyz="0.5 0.5 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="shoulder_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="proximal_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="proximal_link">
+    <visual>
+      <origin xyz="0.3 0 0" rpy="0 0 0"/> 
+      <geometry><box size="0.6 0.08 0.04"/></geometry>
+      <material name="aluminum_gray"/>
+    </visual>
+  </link>
+
+  <joint name="elbow_joint" type="continuous">
+    <parent link="proximal_link"/>
+    <child link="distal_link"/>
+    <origin xyz="0.6 0 0" rpy="0 0 0"/> 
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="distal_link">
+    <visual>
+      <origin xyz="0.25 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.5 0.06 0.03"/></geometry>
+      <material name="anodized_blue"/>
+    </visual>
+  </link>
+
+  <ros2_control name="PlanarManipulatorHardware" type="system">
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+
+    <joint name="shoulder_joint">
+      <command_interface name="position">
+        <param name="min">-3.1415</param>
+        <param name="max">3.1415</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="elbow_joint">
+      <command_interface name="position">
+        <param name="position">-3.1415</param>
+        <param name="max">3.1415</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>
